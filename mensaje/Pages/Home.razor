@@ -1,0 +1,81 @@
+﻿@page "/"
+
+<div class="main-container">
+    @if (!mostrarMensaje)
+    {
+        <button class="minimal-btn" @onclick="Revelar">Click</button>
+    }
+    else
+    {
+        <div class="confession-box fade-in">
+            <p>Me gustó verte, te veías estupenda. </p>
+            <p>Espero te encuentres bien, te quiero mucho.</p>
+            <p class="signature">- @TuNombre</p>
+        </div>
+    }
+</div>
+
+@code {
+    private string TuNombre = "Luis"; // Cambia esto por tu nombre
+    private bool mostrarMensaje = false;
+
+    private void Revelar()
+    {
+        mostrarMensaje = true;
+    }
+}
+
+<style>
+    .main-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        /* Fondo degradado atardecer morado */
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        margin: 0;
+        padding: 20px;
+    }
+
+    .minimal-btn {
+        padding: 15px 40px;
+        font-size: 1.2rem;
+        background: white;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    .minimal-btn:hover {
+        transform: scale(1.05);
+    }
+
+    .confession-box {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        max-width: 400px;
+        box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+        color: #333;
+        line-height: 1.6;
+    }
+
+    .signature {
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    /* Animación para el mensaje */
+    .fade-in {
+        animation: fadeIn 1.5s;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
